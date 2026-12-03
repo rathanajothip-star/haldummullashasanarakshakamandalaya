@@ -1301,13 +1301,13 @@
   <script>
 
     // ඔයාගේ Google Apps Script Web App URL එක මෙතන දාන්න
-    const API_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbyWWfrbmVZ9SYfT83F-28XlPRQXxPJs7nDyHsC450JS1EMA_pzKGOp3ViVhhar0MaQ/exec';
 
     let schoolsData = [];
     let currentExamStudentsForResults = [];
 
     function callApi(action, payload, method) {
-      if (!API_URL || API_URL.indexOf('https://script.google.com/macros/s/AKfycbyWWfrbmVZ9SYfT83F-28XlPRQXxPJs7nDyHsC450JS1EMA_pzKGOp3ViVhhar0MaQ/exec') !== -1) {
+      if (!API_URL || API_URL.indexOf('PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE') !== -1) {
         return Promise.reject(new Error('කරුණාකර index.html හි API_URL එකට ඔයාගේ Web App URL එක ඇතුළත් කරන්න.'));
       }
 
