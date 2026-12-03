@@ -1,0 +1,2246 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Noto Sans Sinhala', sans-serif;
+      background: #F5EE1B;
+      color: #FF1C1C;
+    }
+
+    header {
+      background: #F5971B;
+      color: white;
+      text-align: center;
+      padding: 28px 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      font-size: 16px;
+    }
+
+    nav {
+      background: #1BF5AC;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 14px 18px;
+      display: block;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      background: #704321;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 70px 20px;
+      background: #eadfc9;
+    }
+
+    .hero h2 {
+      font-size: 34px;
+      margin: 0 0 15px;
+      color: #4b2918;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 25px;
+      background: #6b3b1e;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      background: #432411;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+      scroll-margin-top: 60px;
+    }
+
+    .section h2 {
+      text-align: center;
+      color: #4b2918;
+      margin-bottom: 30px;
+      font-size: 27px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    .card h3 {
+      color: #5a321b;
+      margin-top: 0;
+    }
+
+    .about-box,
+    .contact-box {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+      line-height: 2;
+    }
+
+    .contact-box {
+      text-align: center;
+    }
+
+    footer {
+      background: #3d2112;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 30px;
+    }
+
+
+    /* =========================
+       REGISTRATION FORM
+       ========================= */
+
+    .registration-box {
+      max-width: 700px;
+      margin: 30px auto 0;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 600;
+      color: #4b2918;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 15px;
+      background: white;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .evaluation-display {
+      background: #eadfc9;
+      padding: 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      color: #5a321b;
+    }
+
+    .form-message {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      display: none;
+      text-align: center;
+    }
+
+    .success {
+      display: block;
+      background: #dff0d8;
+      color: #286029;
+    }
+
+    .error {
+      display: block;
+      background: #f8d7da;
+      color: #842029;
+    }
+
+    .loading {
+      display: block;
+      background: #fff3cd;
+      color: #664d03;
+    }
+
+
+
+    /* =========================
+       A3 REGISTRATION REPORT
+       ========================= */
+
+    .report-button-box {
+      text-align: center;
+      margin: 25px auto 0;
+    }
+
+    .report-hint {
+      text-align: center;
+      margin: 10px 0 0;
+      color: #666;
+      font-size: 13px;
+    }
+
+    /* =========================
+       EXAM REGISTRATION
+       ========================= */
+
+    .exam-registration-box {
+      max-width: 1000px;
+      margin: 30px auto 0;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .exam-student-row {
+      display: grid;
+      grid-template-columns: 50px 1.8fr 0.8fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .exam-student-row input,
+    .exam-student-row select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .exam-row-number {
+      text-align: center;
+      font-weight: 700;
+      color: #5a321b;
+    }
+
+    .exam-list-head {
+      display: grid;
+      grid-template-columns: 50px 1.8fr 0.8fr 1fr auto;
+      gap: 8px;
+      font-weight: 700;
+      margin: 15px 0 8px;
+      color: #4b2918;
+    }
+
+    .exam-list-head div {
+      padding: 5px;
+      text-align: center;
+    }
+
+    .exam-small-btn {
+      padding: 9px 12px;
+      border: none;
+      border-radius: 6px;
+      background: #eadfc9;
+      color: #5a321b;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+    }
+
+    .exam-small-btn:hover {
+      background: #d8c6a5;
+    }
+
+    .exam-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .exam-note {
+      text-align: center;
+      color: #666;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .exam-report-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 10px;
+    }
+
+    .exam-report-table th,
+    .exam-report-table td {
+      border: 1px solid #000;
+      padding: 5px 4px;
+      vertical-align: middle;
+      word-wrap: break-word;
+      height: 25px;
+    }
+
+    .exam-report-table th {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .exam-report-table th:nth-child(1),
+    .exam-report-table td:nth-child(1) { width: 5%; text-align: center; }
+
+    .exam-report-table th:nth-child(2),
+    .exam-report-table td:nth-child(2) { width: 22%; }
+
+    .exam-report-table th:nth-child(3),
+    .exam-report-table td:nth-child(3) { width: 8%; text-align: center; }
+
+    .exam-report-table th:nth-child(4),
+    .exam-report-table td:nth-child(4) { width: 9%; text-align: center; }
+
+    .exam-report-table th:nth-child(5),
+    .exam-report-table td:nth-child(5) { width: 10%; }
+
+    .exam-report-table th:nth-child(6),
+    .exam-report-table td:nth-child(6) { width: 10%; text-align: center; }
+
+    .exam-report-table th:nth-child(7),
+    .exam-report-table td:nth-child(7) { width: 10%; text-align: center; }
+
+    .exam-report-table th:nth-child(8),
+    .exam-report-table td:nth-child(8) { width: 8%; text-align: center; }
+
+    .exam-report-table th:nth-child(9),
+    .exam-report-table td:nth-child(9) { width: 9%; text-align: center; }
+
+    .exam-report-table th:nth-child(10),
+    .exam-report-table td:nth-child(10) { width: 9%; text-align: center; }
+
+
+    .result-entry-panel, .public-result-panel { background:#fff; padding:18px; border-radius:10px; margin:18px 0; }
+    .result-entry-table, .public-result-table { width:100%; border-collapse:collapse; margin-top:14px; background:#fff; }
+    .result-entry-table th, .result-entry-table td, .public-result-table th, .public-result-table td { border:1px solid #777; padding:7px; text-align:center; }
+    .result-entry-table input { width:85px; max-width:100%; padding:7px; }
+    .result-entry-table td:nth-child(2), .public-result-table td:nth-child(2) { text-align:left; }
+    #examResultsPrint { display:none; background:#fff; color:#000; padding:10mm; font-family:'Noto Sans Sinhala',sans-serif; }
+    #examResultsPrint .report-title { text-align:center; font-size:20px; font-weight:bold; margin-bottom:15px; }
+    #examResultsPrint .report-info { margin-bottom:15px; line-height:1.9; }
+    #examResultsPrint table { width:100%; border-collapse:collapse; font-size:12px; }
+    #examResultsPrint th, #examResultsPrint td { border:1px solid #000; padding:6px; }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+    }
+
+    #printReport,
+    #examPrintReport {
+      display: none;
+    }
+
+    .report-page {
+      background: white;
+      color: #000;
+      font-family: 'Noto Sans Sinhala', sans-serif;
+    }
+
+    .report-title {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .report-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px 30px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 11px;
+    }
+
+    .report-table th,
+    .report-table td {
+      border: 1px solid #000;
+      padding: 5px 4px;
+      vertical-align: middle;
+      word-wrap: break-word;
+    }
+
+    .report-table th {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .report-table td:nth-child(1) { width: 5%; text-align: center; }
+    .report-table td:nth-child(2) { width: 7%; text-align: center; }
+    .report-table td:nth-child(3) { width: 16%; }
+    .report-table td:nth-child(4) { width: 16%; }
+    .report-table td:nth-child(5) { width: 7%; text-align: center; }
+    .report-table td:nth-child(6) { width: 8%; text-align: center; }
+    .report-table td:nth-child(7) { width: 12%; }
+    .report-table td:nth-child(8) { width: 13%; }
+    .report-table td:nth-child(9) { width: 9%; text-align: center; }
+    .report-table td:nth-child(10) { width: 17%; text-align: center; }
+
+    @page {
+      size: A3 landscape;
+      margin: 10mm;
+    }
+
+    /* =========================
+       REGISTRATION SECTIONS HIDDEN UNTIL BUTTON CLICK
+       ========================= */
+
+    #registration,
+    #exams {
+      display: none;
+    }
+
+    .registration-choice-box {
+      max-width: 850px;
+      margin: 25px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .registration-choice {
+      background: white;
+      padding: 28px 22px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .registration-choice h3 {
+      color: #5a321b;
+      margin-top: 0;
+      margin-bottom: 10px;
+    }
+
+    .registration-choice p {
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 600px) {
+
+      header h1 {
+        font-size: 23px;
+      }
+
+      header p {
+        font-size: 13px;
+      }
+
+      .hero h2 {
+        font-size: 27px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      nav a {
+        padding: 11px 10px;
+        font-size: 13px;
+      }
+
+      .section {
+        padding: 45px 15px;
+      }
+
+      .section h2 {
+        font-size: 23px;
+      }
+
+      .registration-box {
+        padding: 20px;
+      }
+
+      .exam-registration-box {
+        padding: 20px 12px;
+      }
+
+      .exam-list-head {
+        display: none;
+      }
+
+      .exam-student-row {
+        grid-template-columns: 35px 1fr 1fr;
+      }
+
+      .exam-student-row input:nth-child(2) {
+        grid-column: span 2;
+      }
+
+      .exam-student-row .exam-remove-btn {
+        grid-column: 3;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- HEADER -->
+
+  <header>
+
+    <h1>හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය</h1>
+
+    <p>
+      Halduummulla Shasanarakshaka Mandalaya
+    </p>
+
+  </header>
+
+
+  <!-- NAVIGATION -->
+
+  <nav>
+    <a href="#home" target="_self">මුල් පිටුව</a>
+    <a href="#about" target="_self">අප ගැන</a>
+    <a href="#competitions" onclick="openCompetitionRegistration(); return false;">තරඟ</a>
+    <a href="#exams" onclick="openExamRegistration(); return false;">විභාග</a>
+    <a href="#results" target="_self">ප්‍රතිඵල</a>
+    <a href="#news" target="_self">පුවත්</a>
+    <a href="#downloads" target="_self">බාගත කිරීම්</a>
+    <a href="#contact" target="_self">සම්බන්ධ වන්න</a>
+  </nav>
+
+
+
+  <!-- HOME -->
+
+  <section id="home" class="hero">
+
+    <h2>හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය</h2>
+
+    <p>
+      සසුන රකිමු • දරු පරපුර නංවමු
+    </p>
+
+  </section>
+
+  <!-- REGISTRATION CHOICES -->
+
+  <section id="registrationChoices" class="section">
+
+    <h2>📝 ලියාපදිංචි වීම්</h2>
+
+    <div class="registration-choice-box">
+
+      <div class="registration-choice">
+        <h3>🏆 තරඟ ලියාපදිංචිය</h3>
+        <p>වාර්ෂික දහම් පාසල් තරඟ සඳහා සිසුන් ලියාපදිංචි කිරීමට.</p>
+        <button class="btn" type="button" onclick="openCompetitionRegistration()">
+          තරඟ ලියාපදිංචියට යන්න
+        </button>
+      </div>
+
+      <div class="registration-choice">
+        <h3>📚 විභාග ලියාපදිංචිය</h3>
+        <p>6 සිට 10 ශ්‍රේණි දක්වා වාර්ෂික විභාග සඳහා සිසුන් ලියාපදිංචි කිරීමට.</p>
+        <button class="btn" type="button" onclick="openExamRegistration()">
+          විභාග ලියාපදිංචියට යන්න
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section id="about" class="section">
+
+    <h2>🙏 අප ගැන</h2>
+
+    <div class="about-box">
+
+      <p>
+        හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය
+        ප්‍රදේශයේ දහම් පාසල් සහ බෞද්ධ අධ්‍යාපනය
+        නඟා සිටුවීම සඳහා කටයුතු කරන ආයතනයකි.
+      </p>
+
+      <p>
+        දරු පරපුර තුළ ආගමික, සදාචාරාත්මක හා
+        සංස්කෘතික වටිනාකම් වර්ධනය කිරීම සඳහා
+        විවිධ වැඩසටහන්, තරඟ සහ විභාග
+        සංවිධානය කරනු ලබයි.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- COMPETITIONS -->
+
+  <section id="competitions" class="section">
+
+    <h2>🏆 වාර්ෂික තරඟ</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>වාර්ෂික දහම් පාසල් තරඟ</h3>
+
+        <p>
+          හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය
+          මගින් සංවිධානය කරන වාර්ෂික තරඟ
+          පිළිබඳ තොරතුරු මෙහි පළ වේ.
+        </p>
+
+        <button class="btn" type="button" onclick="openCompetitionRegistration()">
+          ලියාපදිංචි වන්න
+        </button>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>තරඟ තොරතුරු</h3>
+
+        <p>
+          තරඟ ඉසව්, දිනයන්, ස්ථාන සහ
+          අනෙකුත් වැදගත් තොරතුරු.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>තරඟ ප්‍රතිඵල</h3>
+
+        <p>
+          වාර්ෂික තරඟවල ප්‍රතිඵල
+          මෙහි පළ කරනු ලැබේ.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- REGISTRATION -->
+
+  <section id="registration" class="section">
+
+    <h2>📝 තරඟ ලියාපදිංචිය</h2>
+
+    <div class="registration-box">
+
+      <form id="registrationForm">
+
+        <!-- SCHOOL -->
+
+        <div class="form-group">
+
+          <label for="school">
+            දහම් පාසල
+          </label>
+
+          <select id="school" required>
+
+            <option value="">
+              දහම් පාසල තෝරන්න
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- EVALUATION NUMBER -->
+
+        <div class="form-group">
+
+          <label>
+            ඇගයීම් අංකය
+          </label>
+
+          <div id="evaluationNumber"
+               class="evaluation-display">
+            පාසල තෝරන්න
+          </div>
+
+        </div>
+
+
+        <!-- SKILL -->
+
+        <div class="form-group">
+
+          <label for="skill">
+            නිපුණතාව
+          </label>
+
+          <select id="skill" required>
+
+            <option value="">
+              නිපුණතාව තෝරන්න
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <!-- STUDENT -->
+
+        <div class="form-group">
+
+          <label for="studentName">
+            ශිෂ්‍යයාගේ නම
+          </label>
+
+          <input
+            type="text"
+            id="studentName"
+            required
+            placeholder="ශිෂ්‍යයාගේ සම්පූර්ණ නම">
+
+        </div>
+
+
+
+        <!-- GENDER -->
+
+        <div class="form-group">
+
+          <label for="gender">
+            ස්ත්‍රී පුරුෂ භාවය
+          </label>
+
+          <select id="gender" required>
+            <option value="">තෝරන්න</option>
+            <option value="ස්ත්‍රී">ස්ත්‍රී</option>
+            <option value="පුරුෂ">පුරුෂ</option>
+          </select>
+
+        </div>
+
+
+        <!-- BIRTH DATE -->
+
+        <div class="form-group">
+
+          <label for="birthDate">
+            උපන්දිනය
+          </label>
+
+          <input
+            type="date"
+            id="birthDate"
+            required>
+
+        </div>
+
+
+        <!-- GUARDIAN -->
+
+        <div class="form-group">
+
+          <label for="guardianName">
+            භාරකරුගේ නම
+          </label>
+
+          <input
+            type="text"
+            id="guardianName"
+            required
+            placeholder="භාරකරුගේ නම">
+
+        </div>
+
+
+        <!-- ADDRESS -->
+
+        <div class="form-group">
+
+          <label for="address">
+            ලිපිනය
+          </label>
+
+          <textarea
+            id="address"
+            required
+            placeholder="සම්පූර්ණ ලිපිනය"></textarea>
+
+        </div>
+
+
+        <!-- PHONE -->
+
+        <div class="form-group">
+
+          <label for="phone">
+            දුරකථන අංකය
+          </label>
+
+          <input
+            type="tel"
+            id="phone"
+            required
+            placeholder="07XXXXXXXX">
+
+        </div>
+
+
+        <!-- BUTTON -->
+
+        <div style="text-align:center;">
+
+          <button
+            type="submit"
+            class="btn"
+            id="submitButton">
+
+            ලියාපදිංචි කරන්න
+
+          </button>
+
+        </div>
+
+
+        <div
+          id="formMessage"
+          class="form-message">
+        </div>
+
+      </form>
+
+    </div>
+
+    <div class="report-button-box no-print">
+
+      <button
+        type="button"
+        class="btn"
+        id="reportButton">
+
+        📄 පාසලේ ලියාපදිංචි ලේඛනය
+      </button>
+
+      <p class="report-hint">
+        පාසල තෝරා මෙම බොත්තම ඔබන්න. A3 Landscape ලේඛනයක් Print / Save as PDF කළ හැක.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- EXAMS -->
+
+  <section id="exams" class="section">
+
+    <h2>📚 වාර්ෂික විභාග</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>විභාග ලියාපදිංචිය</h3>
+        <p>
+          දහම් පාසල් වාර්ෂික විභාග සඳහා
+          6 සිට 10 ශ්‍රේණි දක්වා සිසුන් ලියාපදිංචි කරන්න.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>විභාග තොරතුරු</h3>
+        <p>
+          විභාග දිනයන්, මධ්‍යස්ථාන,
+          උපදෙස් සහ නිවේදන.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>විභාග ප්‍රතිඵල</h3>
+        <p>
+          විභාග ප්‍රතිඵල සහ අනෙකුත්
+          තොරතුරු මෙහි පළ වේ.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="exam-registration-box">
+
+      <div class="form-group">
+        <label for="examSchool">දහම් පාසල</label>
+        <select id="examSchool">
+          <option value="">දහම් පාසල තෝරන්න</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="examGrade">ශ්‍රේණිය</label>
+        <select id="examGrade">
+          <option value="">ශ්‍රේණිය තෝරන්න</option>
+          <option value="6">6 ශ්‍රේණිය</option>
+          <option value="7">7 ශ්‍රේණිය</option>
+          <option value="8">8 ශ්‍රේණිය</option>
+          <option value="9">9 ශ්‍රේණිය</option>
+          <option value="10">10 ශ්‍රේණිය</option>
+        </select>
+      </div>
+
+      <div class="evaluation-display" id="examSchoolInfo">
+        පාසල තෝරන්න
+      </div>
+
+      <div class="exam-list-head">
+        <div>අනු</div>
+        <div>අයදුම්කරුගේ සම්පූර්ණ නම</div>
+        <div>ස්ත්‍රී පුරුෂ භාවය</div>
+        <div>උපන් දිනය</div>
+        <div></div>
+      </div>
+
+      <div id="examStudentRows"></div>
+
+      <div class="exam-actions">
+        <button type="button" class="exam-small-btn" id="addExamRowsButton">
+          ➕ තවත් ළමයි 10ක්
+        </button>
+
+        <button type="button" class="btn" id="saveExamButton">
+          💾 විභාග ලියාපදිංචිය සුරකින්න
+        </button>
+
+        <button type="button" class="btn" id="examReportButton">
+          📄 නම් ලැයිස්තුව / ප්‍රථිඵල ලේඛනය
+        </button>
+      </div>
+
+      <p class="exam-note">
+        එක් ශ්‍රේණියකට ළමයි 100 දෙනෙකු දක්වා එකවර ඇතුළත් කළ හැකිය.
+        විභාග අංක 37600001 ආකාරයට ස්වයංක්‍රීයව ලබාදේ.
+      </p>
+
+      <div id="examMessage" class="form-message"></div>
+
+    </div>
+
+    <div class="result-entry-panel">
+      <h3>🔐 පරිපාලක - විභාග ප්‍රතිඵල ඇතුළත් කිරීම</h3>
+      <p>පරිපාලක PIN අංකය ඇතුළත් කර පාසල සහ ශ්‍රේණිය තෝරා සිසුන්ගේ ලකුණු සුරකින්න.</p>
+      <div class="form-group"><label for="examAdminPin">පරිපාලක PIN</label><input type="password" id="examAdminPin" autocomplete="current-password" placeholder="PIN අංකය"></div>
+      <div class="form-group"><label for="adminResultSchool">දහම් පාසල</label><select id="adminResultSchool"><option value="">දහම් පාසල තෝරන්න</option></select></div>
+      <div class="form-group"><label for="adminResultGrade">ශ්‍රේණිය</label><select id="adminResultGrade"><option value="">ශ්‍රේණිය තෝරන්න</option><option value="6">6 ශ්‍රේණිය</option><option value="7">7 ශ්‍රේණිය</option><option value="8">8 ශ්‍රේණිය</option><option value="9">9 ශ්‍රේණිය</option><option value="10">10 ශ්‍රේණිය</option></select></div>
+      <button type="button" class="btn" id="loadExamResultsButton">සිසුන්ගේ ලැයිස්තුව ලබාගන්න</button>
+      <div id="adminExamResultsTable"></div>
+      <button type="button" class="btn" id="saveExamResultsButton" style="display:none">💾 ප්‍රතිඵල සුරකින්න</button>
+      <div id="adminExamResultsMessage" class="form-message"></div>
+    </div>
+
+  </section>
+
+
+  <!-- EXAM PRINT REPORT -->
+
+  <div id="examPrintReport">
+
+    <div class="report-page">
+
+      <div class="report-title">
+        දහම් පාසල් විභාග සඳහා ඇතුළත්වීමේ නම් ලයිස්තුව හා ප්‍රථිඵල ලේඛනය
+      </div>
+
+      <div class="report-info">
+        <div>දහම් පාසල: <span id="examReportSchool"></span></div>
+        <div>ලියාපදිංචි අංකය: <span id="examReportRegistration"></span></div>
+        <div>ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය: <span>හල්දුම්මුල්ල</span></div>
+        <div>ශ්‍රේණිය: <span id="examReportGrade"></span></div>
+      </div>
+
+      <table class="exam-report-table">
+        <thead>
+          <tr>
+            <th>අනු අංකය</th>
+            <th>අයදුම්කරුගේ සම්පූර්ණ නම</th>
+            <th>ස්ත්‍රී පුරුෂ භාවය</th>
+            <th>උපන් දිනය</th>
+            <th>අත්සන</th>
+            <th>විභාග අංකය</th>
+            <th>විභාග දින අත්සන</th>
+            <th>මුළු ලකුණු</th>
+            <th>සමත් අසමත් බව</th>
+            <th>සාමාර්ථය</th>
+          </tr>
+        </thead>
+        <tbody id="examReportBody"></tbody>
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- RESULTS -->
+
+  <section id="results" class="section">
+
+    <h2>🏆 ප්‍රතිඵල</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>තරඟ ප්‍රතිඵල</h3>
+
+        <p>
+          වාර්ෂික දහම් පාසල් තරඟවල
+          ප්‍රතිඵල ලබාගන්න.
+        </p>
+
+        <a class="btn" href="#competitions" onclick="openCompetitionRegistration(); return false;">
+          ප්‍රතිඵල බලන්න
+        </a>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>විභාග ප්‍රතිඵල</h3>
+
+        <p>
+          දහම් පාසල සහ ශ්‍රේණිය තෝරා විභාග ප්‍රතිඵල PDF ලේඛනය ලබාගන්න.
+        </p>
+        <div class="public-result-panel">
+          <div class="form-group"><label for="publicResultSchool">දහම් පාසල</label><select id="publicResultSchool"><option value="">දහම් පාසල තෝරන්න</option></select></div>
+          <div class="form-group"><label for="publicResultGrade">ශ්‍රේණිය</label><select id="publicResultGrade"><option value="">ශ්‍රේණිය තෝරන්න</option><option value="6">6 ශ්‍රේණිය</option><option value="7">7 ශ්‍රේණිය</option><option value="8">8 ශ්‍රේණිය</option><option value="9">9 ශ්‍රේණිය</option><option value="10">10 ශ්‍රේණිය</option></select></div>
+          <button type="button" class="btn" id="publicExamResultPdfButton">📄 ප්‍රතිඵල PDF ලබාගන්න</button>
+          <div id="publicExamResultsMessage" class="form-message"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- NEWS -->
+
+  <section id="news" class="section">
+
+    <h2>📰 පුවත් හා නිවේදන</h2>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>විශේෂ නිවේදන</h3>
+
+        <p>
+          ශාසනාරක්ෂක මණ්ඩලයේ
+          නවතම නිවේදන මෙහි පළ වේ.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>විශේෂ වැඩසටහන්</h3>
+
+        <p>
+          ඉදිරියේදී පැවැත්වෙන
+          විශේෂ වැඩසටහන් පිළිබඳ තොරතුරු.
+        </p>
+
+      </div>
+
+
+      <div class="card">
+
+        <h3>පසුගිය වැඩසටහන්</h3>
+
+        <p>
+          පැවැත්වූ වැඩසටහන් පිළිබඳ
+          විස්තර සහ ඡායාරූප.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DOWNLOADS -->
+  <section id="downloads" class="section">
+    <h2>📥 බාගත කිරීම්</h2>
+    <p style="text-align:center;">ශාසනාරක්ෂක මණ්ඩලයෙන් පළකරන ප්‍රශ්න පත්‍ර, නිවේදන සහ අයදුම්පත් මෙතැනින් ලබාගන්න.</p>
+    <div id="downloadsMessage" class="form-message loading" style="display:block;">ලේඛන ලබාගනිමින් පවතී...</div>
+    <div id="downloadsCards" class="cards"></div>
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="section">
+
+    <h2>📞 සම්බන්ධ වන්න</h2>
+
+    <div class="contact-box">
+
+      <p>
+        <strong>හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය</strong>
+      </p>
+
+      <p>
+        හල්දුම්මුල්ල
+      </p>
+
+      <p>
+        දුරකථන: ........................
+      </p>
+
+      <p>
+        විද්‍යුත් තැපෑල: ........................
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- PUBLIC EXAM RESULTS PRINT -->
+  <div id="examResultsPrint">
+    <div class="report-title">දහම් පාසල් විභාග ප්‍රතිඵල ලේඛනය</div>
+    <div class="report-info">
+      <div>දහම් පාසල: <span id="publicReportSchool"></span></div>
+      <div>ලියාපදිංචි අංකය: <span id="publicReportRegistration"></span></div>
+      <div>ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය: හල්දුම්මුල්ල</div>
+      <div>ශ්‍රේණිය: <span id="publicReportGrade"></span></div>
+    </div>
+    <table><thead><tr><th>අනු අංකය</th><th>අයදුම්කරුගේ නම</th><th>උපන් දිනය</th><th>විභාග අංකය</th><th>මුළු ලකුණු</th><th>ප්‍රතිඵල</th><th>සාමාර්ථය</th></tr></thead><tbody id="publicExamResultsBody"></tbody></table>
+  </div>
+
+  <!-- PRINT REPORT -->
+
+  <div id="printReport">
+
+    <div class="report-page">
+
+      <div class="report-title">
+        දහම් පාසල් සිසු නිපුණතා ඇගයීම මාලාව - ප්‍රාදේශීය අදියර
+      </div>
+
+      <div class="report-info">
+
+        <div>
+          දහම් පාසල: <span id="reportSchool"></span>
+        </div>
+
+        <div>
+          ලියාපදිංචි අංකය: <span id="reportRegistration"></span>
+        </div>
+
+        <div>
+          ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය:
+          <span>හල්දුම්මුල්ල</span>
+        </div>
+
+        <div>
+          ඇගයීම් අංකය: <span id="reportEvaluation"></span>
+        </div>
+
+      </div>
+
+      <table class="report-table">
+
+        <thead>
+          <tr>
+            <th>අනු අංකය</th>
+            <th>නිපුණතා අංකය</th>
+            <th>නිපුණතා ඇගයීම</th>
+            <th>ශිෂ්‍යයාගේ නම</th>
+            <th>ස්ත්‍රී පුරුෂ භාවය</th>
+            <th>උපන් දිනය</th>
+            <th>භාරකරුගේ නම</th>
+            <th>ලිපිනය</th>
+            <th>දුරකථන අංකය</th>
+            <th>ඇගයීම් අංකය</th>
+          </tr>
+        </thead>
+
+        <tbody id="reportBody">
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <p>
+      © 2026 හල්දුම්මුල්ල ශාසනාරක්ෂක මණ්ඩලය
+    </p>
+
+    <p>
+      සියලු හිමිකම් ඇවිරිණි.
+    </p>
+
+  </footer>
+
+
+  <!-- =========================
+       JAVASCRIPT (GITHUB + APPS SCRIPT API)
+       ========================= -->
+
+  <script>
+
+    // ඔයාගේ Google Apps Script Web App URL එක මෙතන දාන්න
+    const API_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    let schoolsData = [];
+    let currentExamStudentsForResults = [];
+
+    function callApi(action, payload, method) {
+      if (!API_URL || API_URL.indexOf('https://script.google.com/macros/s/AKfycbyWWfrbmVZ9SYfT83F-28XlPRQXxPJs7nDyHsC450JS1EMA_pzKGOp3ViVhhar0MaQ/exec') !== -1) {
+        return Promise.reject(new Error('කරුණාකර index.html හි API_URL එකට ඔයාගේ Web App URL එක ඇතුළත් කරන්න.'));
+      }
+
+      const httpMethod = method || 'GET';
+
+      if (httpMethod === 'GET') {
+        const url = new URL(API_URL);
+        url.searchParams.set('action', action);
+        if (payload && typeof payload === 'object') {
+          Object.keys(payload).forEach(function(key) {
+            if (payload[key] !== undefined && payload[key] !== null) {
+              url.searchParams.set(key, String(payload[key]));
+            }
+          });
+        }
+        return fetch(url.toString(), { method: 'GET' })
+          .then(function(res) { return res.json(); })
+          .then(function(json) {
+            if (!json || !json.ok) {
+              throw new Error((json && json.message) || 'දත්ත ලබාගැනීමට නොහැකි විය.');
+            }
+            return json.data;
+          });
+      }
+
+      return fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(Object.assign({ action: action }, payload || {}))
+      })
+        .then(function(res) { return res.json(); })
+        .then(function(json) {
+          if (!json || !json.ok) {
+            throw new Error((json && json.message) || 'දත්ත සුරැකීමට නොහැකි විය.');
+          }
+          return json.data;
+        });
+    }
+
+    function escapeHtml(text) {
+      return String(text === undefined || text === null ? '' : text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showMessage(el, type, text) {
+      if (!el) return;
+      el.className = 'form-message ' + type;
+      el.style.display = 'block';
+      el.textContent = text;
+    }
+
+    function openCompetitionRegistration() {
+      const regSection = document.getElementById('registration');
+      if (regSection) {
+        regSection.style.display = 'block';
+        regSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openExamRegistration() {
+      const examSection = document.getElementById('exams');
+      if (examSection) {
+        examSection.style.display = 'block';
+        examSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function openCleanPrint(titleText, bodyHtml) {
+      const printWin = window.open('', '_blank', 'width=1100,height=750');
+
+      if (!printWin) {
+        alert('කරුණාකර Browser එකේ Pop-ups Allow කර නැවත උත්සාහ කරන්න.');
+        return;
+      }
+
+      printWin.document.open();
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <meta charset="UTF-8">
+          <title>${escapeHtml(titleText)}</title>
+          <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+          <style>
+            @page {
+              size: A3 landscape;
+              margin: 10mm;
+            }
+            * {
+              box-sizing: border-box;
+            }
+            body {
+              margin: 0;
+              padding: 10mm;
+              font-family: 'Noto Sans Sinhala', sans-serif;
+              background: #fff;
+              color: #000;
+            }
+            .report-title {
+              text-align: center;
+              font-size: 20px;
+              font-weight: 700;
+              margin-bottom: 14px;
+            }
+            .report-info {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 6px 30px;
+              margin-bottom: 14px;
+              font-size: 14px;
+              font-weight: 600;
+            }
+            table {
+              width: 100%;
+              border-collapse: collapse;
+              font-size: 11px;
+            }
+            th, td {
+              border: 1px solid #000;
+              padding: 6px 5px;
+              vertical-align: middle;
+              word-wrap: break-word;
+            }
+            th {
+              text-align: center;
+              font-weight: 700;
+            }
+            .center {
+              text-align: center;
+            }
+          </style>
+        </head>
+        <body>
+          ${bodyHtml}
+          <script>
+            window.onload = function() {
+              setTimeout(function() {
+                window.print();
+              }, 300);
+            };
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+
+    // =========================
+    // PAGE LOAD
+    // =========================
+
+    window.addEventListener('load', function() {
+
+      loadSchools();
+      loadSkills();
+      addExamRows(10);
+      loadDownloads();
+      bindEvents();
+
+    });
+
+
+    function bindEvents() {
+
+      const schoolSelect = document.getElementById('school');
+      if (schoolSelect) {
+        schoolSelect.addEventListener('change', function() {
+          const selected = schoolsData.find(function(item) {
+            return String(item.school).trim() === String(schoolSelect.value).trim();
+          });
+          const evalEl = document.getElementById('evaluationNumber');
+          if (evalEl) {
+            evalEl.textContent = selected && selected.evaluationNumber
+              ? selected.evaluationNumber
+              : 'පාසල තෝරන්න';
+          }
+        });
+      }
+
+      const examSchoolSelect = document.getElementById('examSchool');
+      if (examSchoolSelect) {
+        examSchoolSelect.addEventListener('change', updateExamSchoolInfo);
+      }
+
+      const examGradeSelect = document.getElementById('examGrade');
+      if (examGradeSelect) {
+        examGradeSelect.addEventListener('change', updateExamSchoolInfo);
+      }
+
+      const regForm = document.getElementById('registrationForm');
+      if (regForm) {
+        regForm.addEventListener('submit', handleCompetitionRegistration);
+      }
+
+      const reportBtn = document.getElementById('reportButton');
+      if (reportBtn) {
+        reportBtn.addEventListener('click', handleCompetitionReport);
+      }
+
+      const addRowsBtn = document.getElementById('addExamRowsButton');
+      if (addRowsBtn) {
+        addRowsBtn.addEventListener('click', function() {
+          addExamRows(10);
+        });
+      }
+
+      const saveExamBtn = document.getElementById('saveExamButton');
+      if (saveExamBtn) {
+        saveExamBtn.addEventListener('click', handleSaveExamRegistration);
+      }
+
+      const examReportBtn = document.getElementById('examReportButton');
+      if (examReportBtn) {
+        examReportBtn.addEventListener('click', handleExamReport);
+      }
+
+      const loadResultsBtn = document.getElementById('loadExamResultsButton');
+      if (loadResultsBtn) {
+        loadResultsBtn.addEventListener('click', handleLoadExamResultsForAdmin);
+      }
+
+      const saveResultsBtn = document.getElementById('saveExamResultsButton');
+      if (saveResultsBtn) {
+        saveResultsBtn.addEventListener('click', handleSaveExamResults);
+      }
+
+      const publicPdfBtn = document.getElementById('publicExamResultPdfButton');
+      if (publicPdfBtn) {
+        publicPdfBtn.addEventListener('click', handlePublicExamResultPdf);
+      }
+
+    }
+
+
+    // =========================
+    // LOAD DOWNLOADS FROM SHEET
+    // =========================
+    function loadDownloads() {
+      callApi('getDownloads', null, 'GET')
+        .then(function(items) {
+          const container = document.getElementById('downloadsCards');
+          const message = document.getElementById('downloadsMessage');
+          container.innerHTML = '';
+
+          if (!items || items.length === 0) {
+            message.className = 'form-message';
+            message.style.display = 'block';
+            message.style.background = '#fff3cd';
+            message.style.color = '#664d03';
+            message.textContent = 'දැනට බාගත කිරීමට ලේඛන පළ කර නැත.';
+            return;
+          }
+
+          message.style.display = 'none';
+          items.forEach(function(item) {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            const title = document.createElement('h3');
+            title.textContent = (item.category ? item.category + ' · ' : '📄 ') + item.title;
+            card.appendChild(title);
+
+            if (item.description) {
+              const desc = document.createElement('p');
+              desc.textContent = item.description;
+              card.appendChild(desc);
+            }
+
+            if (item.url) {
+              const link = document.createElement('a');
+              link.className = 'btn';
+              link.href = item.url;
+              link.target = '_blank';
+              link.rel = 'noopener';
+              link.textContent = 'බාගත කරන්න';
+              card.appendChild(link);
+            } else {
+              const unavailable = document.createElement('p');
+              unavailable.textContent = 'බාගත කිරීමේ සබැඳිය තවම ඇතුළත් කර නැත.';
+              card.appendChild(unavailable);
+            }
+            container.appendChild(card);
+          });
+        })
+        .catch(function() {
+          const message = document.getElementById('downloadsMessage');
+          message.className = 'form-message error';
+          message.style.display = 'block';
+          message.textContent = 'ලේඛන ලබාගැනීමට නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.';
+        });
+    }
+
+
+    // =========================
+    // LOAD SCHOOLS
+    // =========================
+
+    function loadSchools() {
+
+      callApi('getSchools', null, 'GET')
+        .then(function(data) {
+
+          schoolsData = Array.isArray(data) ? data : [];
+
+          const schoolSelect = document.getElementById('school');
+          const examSchoolSelect = document.getElementById('examSchool');
+
+          schoolsData.forEach(function(item) {
+
+            if (schoolSelect) {
+              const option = document.createElement('option');
+              option.value = item.school;
+              option.textContent = item.school;
+              schoolSelect.appendChild(option);
+            }
+
+            if (examSchoolSelect) {
+              const examOption = document.createElement('option');
+              examOption.value = item.school;
+              examOption.textContent = item.school;
+              examSchoolSelect.appendChild(examOption);
+            }
+
+            ['adminResultSchool', 'publicResultSchool'].forEach(function(id) {
+              const select = document.getElementById(id);
+              if (select) {
+                const option = document.createElement('option');
+                option.value = item.school;
+                option.textContent = item.school;
+                select.appendChild(option);
+              }
+            });
+
+          });
+
+        })
+        .catch(function(err) {
+          console.error('Failed to load schools:', err);
+        });
+
+    }
+
+
+    // =========================
+    // LOAD SKILLS
+    // =========================
+
+    function loadSkills() {
+
+      callApi('getSkills', null, 'GET')
+        .then(function(skills) {
+
+          const skillSelect = document.getElementById('skill');
+          if (!skillSelect || !Array.isArray(skills)) return;
+
+          skills.forEach(function(item) {
+            const option = document.createElement('option');
+            option.value = item.skill;
+            option.textContent = (item.number ? item.number + ' - ' : '') + item.skill;
+            skillSelect.appendChild(option);
+          });
+
+        })
+        .catch(function(err) {
+          console.error('Failed to load skills:', err);
+        });
+
+    }
+
+
+    // =========================
+    // COMPETITION REGISTRATION
+    // =========================
+
+    function handleCompetitionRegistration(e) {
+
+      e.preventDefault();
+
+      const msgEl = document.getElementById('formMessage');
+      const submitBtn = document.getElementById('submitButton');
+
+      const schoolVal = document.getElementById('school').value;
+      const selectedSchool = schoolsData.find(function(item) {
+        return String(item.school).trim() === String(schoolVal).trim();
+      });
+
+      const payload = {
+        school: schoolVal,
+        evaluationNumber: selectedSchool ? selectedSchool.evaluationNumber : '',
+        skill: document.getElementById('skill').value,
+        studentName: document.getElementById('studentName').value.trim(),
+        gender: document.getElementById('gender').value,
+        birthDate: document.getElementById('birthDate').value,
+        guardianName: document.getElementById('guardianName').value.trim(),
+        address: document.getElementById('address').value.trim(),
+        phone: document.getElementById('phone').value.trim()
+      };
+
+      submitBtn.disabled = true;
+      showMessage(msgEl, 'loading', 'ලියාපදිංචි කරමින් පවතී...');
+
+      callApi('saveRegistration', { data: payload }, 'POST')
+        .then(function(res) {
+          submitBtn.disabled = false;
+          if (res && res.success) {
+            showMessage(msgEl, 'success', res.message || 'ලියාපදිංචිය සාර්ථකයි.');
+            document.getElementById('registrationForm').reset();
+            document.getElementById('evaluationNumber').textContent = 'පාසල තෝරන්න';
+          } else {
+            showMessage(msgEl, 'error', (res && res.message) || 'ලියාපදිංචි කිරීමට නොහැකි විය.');
+          }
+        })
+        .catch(function(err) {
+          submitBtn.disabled = false;
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+
+    }
+
+
+    // =========================
+    // COMPETITION A3 REPORT
+    // =========================
+
+    function handleCompetitionReport() {
+      const schoolVal = document.getElementById('school').value;
+      const msgEl = document.getElementById('formMessage');
+
+      if (!schoolVal) {
+        showMessage(msgEl, 'error', 'කරුණාකර පළමුව දහම් පාසල තෝරන්න.');
+        return;
+      }
+
+      showMessage(msgEl, 'loading', 'ලේඛනය සකස් කරමින් පවතී...');
+
+      callApi('getSchoolRegistrations', { school: schoolVal }, 'GET')
+        .then(function(res) {
+          if (!res || !res.success) {
+            showMessage(msgEl, 'error', (res && res.message) || 'ලේඛනය ලබාගැනීමට නොහැකි විය.');
+            return;
+          }
+
+          msgEl.style.display = 'none';
+
+          let rowsHtml = '';
+          (res.students || []).forEach(function(st, index) {
+            rowsHtml += `
+              <tr>
+                <td class="center">${index + 1}</td>
+                <td class="center">${escapeHtml(st.number)}</td>
+                <td>${escapeHtml(st.skill)}</td>
+                <td>${escapeHtml(st.studentName)}</td>
+                <td class="center">${escapeHtml(st.gender)}</td>
+                <td class="center">${escapeHtml(st.birthDate)}</td>
+                <td>${escapeHtml(st.guardianName)}</td>
+                <td>${escapeHtml(st.address)}</td>
+                <td class="center">${escapeHtml(st.phone)}</td>
+                <td class="center">${escapeHtml(res.evaluationNumber || '')}</td>
+              </tr>
+            `;
+          });
+
+          const html = `
+            <div class="report-title">
+              දහම් පාසල් සිසු නිපුණතා ඇගයීම මාලාව - ප්‍රාදේශීය අදියර
+            </div>
+            <div class="report-info">
+              <div>දහම් පාසල: ${escapeHtml(res.school || '')}</div>
+              <div>ලියාපදිංචි අංකය: ${escapeHtml(res.registrationNumber || '')}</div>
+              <div>ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය: හල්දුම්මුල්ල</div>
+              <div>ඇගයීම් අංකය: ${escapeHtml(res.evaluationNumber || '')}</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>අනු අංකය</th>
+                  <th>නිපුණතා අංකය</th>
+                  <th>නිපුණතා ඇගයීම</th>
+                  <th>ශිෂ්‍යයාගේ නම</th>
+                  <th>ස්ත්‍රී පුරුෂ භාවය</th>
+                  <th>උපන් දිනය</th>
+                  <th>භාරකරුගේ නම</th>
+                  <th>ලිපිනය</th>
+                  <th>දුරකථන අංකය</th>
+                  <th>ඇගයීම් අංකය</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+
+          openCleanPrint('තරඟ ලියාපදිංචි ලේඛනය', html);
+        })
+        .catch(function(err) {
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+
+    // =========================
+    // EXAM REGISTRATION ROWS & SAVE
+    // =========================
+
+    function updateExamSchoolInfo() {
+      const schoolVal = document.getElementById('examSchool').value;
+      const gradeVal = document.getElementById('examGrade').value;
+      const infoEl = document.getElementById('examSchoolInfo');
+
+      const found = schoolsData.find(function(item) {
+        return String(item.school).trim() === String(schoolVal).trim();
+      });
+
+      if (!schoolVal && !gradeVal) {
+        infoEl.textContent = 'පාසල තෝරන්න';
+        return;
+      }
+
+      const regNo = found && found.registrationNumber ? found.registrationNumber : 'නොමැත';
+      infoEl.textContent =
+        'දහම් පාසල: ' + (schoolVal || 'තෝරා නැත') +
+        ' | ලියාපදිංචි අංකය: ' + regNo +
+        (gradeVal ? ' | ශ්‍රේණිය: ' + gradeVal : '');
+    }
+
+    function renumberExamRows() {
+      const rows = document.querySelectorAll('#examStudentRows .exam-student-row');
+      rows.forEach(function(row, idx) {
+        const numEl = row.querySelector('.exam-row-number');
+        if (numEl) numEl.textContent = idx + 1;
+      });
+    }
+
+    function addExamRows(count) {
+      const container = document.getElementById('examStudentRows');
+      if (!container) return;
+
+      const currentCount = container.querySelectorAll('.exam-student-row').length;
+      const maxTotal = 100;
+      const allowedToAdd = Math.max(0, Math.min(count, maxTotal - currentCount));
+
+      for (let i = 0; i < allowedToAdd; i++) {
+        const row = document.createElement('div');
+        row.className = 'exam-student-row';
+
+        row.innerHTML =
+          '<div class="exam-row-number">' + (currentCount + i + 1) + '</div>' +
+          '<input type="text" class="exam-student-name" placeholder="අයදුම්කරුගේ සම්පූර්ණ නම">' +
+          '<select class="exam-student-gender">' +
+            '<option value="">තෝරන්න</option>' +
+            '<option value="ස්ත්‍රී">ස්ත්‍රී</option>' +
+            '<option value="පුරුෂ">පුරුෂ</option>' +
+          '</select>' +
+          '<input type="date" class="exam-student-dob">' +
+          '<button type="button" class="exam-small-btn exam-remove-btn" title="පේළිය ඉවත් කරන්න">✕</button>';
+
+        row.querySelector('.exam-remove-btn').addEventListener('click', function() {
+          row.remove();
+          renumberExamRows();
+        });
+
+        container.appendChild(row);
+      }
+
+      renumberExamRows();
+    }
+
+    function handleSaveExamRegistration() {
+      const school = document.getElementById('examSchool').value;
+      const grade = document.getElementById('examGrade').value;
+      const msgEl = document.getElementById('examMessage');
+      const saveBtn = document.getElementById('saveExamButton');
+
+      if (!school) {
+        showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල තෝරන්න.');
+        return;
+      }
+
+      if (!grade) {
+        showMessage(msgEl, 'error', 'කරුණාකර ශ්‍රේණිය තෝරන්න.');
+        return;
+      }
+
+      const rowEls = document.querySelectorAll('#examStudentRows .exam-student-row');
+      const studentsToSave = [];
+      const seenInForm = new Set();
+
+      for (let i = 0; i < rowEls.length; i++) {
+        const row = rowEls[i];
+        const studentName = row.querySelector('.exam-student-name').value.trim();
+        const gender = row.querySelector('.exam-student-gender').value.trim();
+        const birthDate = row.querySelector('.exam-student-dob').value.trim();
+
+        if (studentName || gender || birthDate) {
+          if (!studentName || !birthDate) {
+            showMessage(msgEl, 'error', (i + 1) + ' වන පේළියේ ශිෂ්‍යයාගේ නම සහ උපන් දිනය අනිවාර්යයි.');
+            return;
+          }
+
+          const normalizedKey =
+            studentName.replace(/\s+/g, ' ').toLowerCase() + '||' + birthDate;
+
+          if (seenInForm.has(normalizedKey)) {
+            showMessage(
+              msgEl,
+              'error',
+              '"' + studentName + '" (' + birthDate + ') යන ශිෂ්‍යයා ලැයිස්තුවේ දෙවරක් ඇතුළත් කර ඇත.'
+            );
+            return;
+          }
+
+          seenInForm.add(normalizedKey);
+          studentsToSave.push({
+            studentName: studentName,
+            gender: gender,
+            birthDate: birthDate
+          });
+        }
+      }
+
+      if (studentsToSave.length === 0) {
+        showMessage(msgEl, 'error', 'අවම වශයෙන් එක් ශිෂ්‍යයෙකුගේ තොරතුරු ඇතුළත් කරන්න.');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      showMessage(msgEl, 'loading', 'විභාග ලියාපදිංචිය සුරකිමින් පවතී...');
+
+      callApi('saveExamRegistration', {
+        data: {
+          school: school,
+          grade: grade,
+          students: studentsToSave
+        }
+      }, 'POST')
+        .then(function(res) {
+          saveBtn.disabled = false;
+          if (res && res.success) {
+            showMessage(msgEl, 'success', res.message || 'විභාග ලියාපදිංචිය සාර්ථකයි.');
+            document.getElementById('examStudentRows').innerHTML = '';
+            addExamRows(10);
+          } else {
+            showMessage(msgEl, 'error', (res && res.message) || 'සුරැකීමට නොහැකි විය.');
+          }
+        })
+        .catch(function(err) {
+          saveBtn.disabled = false;
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+    // =========================
+    // EXAM PRINT REPORT
+    // =========================
+
+    function handleExamReport() {
+      const school = document.getElementById('examSchool').value;
+      const grade = document.getElementById('examGrade').value;
+      const msgEl = document.getElementById('examMessage');
+
+      if (!school) {
+        showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල තෝරන්න.');
+        return;
+      }
+
+      if (!grade) {
+        showMessage(msgEl, 'error', 'කරුණාකර ශ්‍රේණිය තෝරන්න.');
+        return;
+      }
+
+      showMessage(msgEl, 'loading', 'නම් ලැයිස්තුව ලබාගනිමින් පවතී...');
+
+      callApi('getExamRegistrations', { school: school, grade: grade }, 'GET')
+        .then(function(res) {
+          if (!res || !res.success) {
+            showMessage(msgEl, 'error', (res && res.message) || 'ලැයිස්තුව හමු නොවීය.');
+            return;
+          }
+
+          msgEl.style.display = 'none';
+
+          let rowsHtml = '';
+          (res.students || []).forEach(function(st, idx) {
+            rowsHtml += `
+              <tr>
+                <td class="center">${idx + 1}</td>
+                <td>${escapeHtml(st.studentName)}</td>
+                <td class="center">${escapeHtml(st.gender)}</td>
+                <td class="center">${escapeHtml(st.birthDate)}</td>
+                <td></td>
+                <td class="center">${escapeHtml(st.examNumber)}</td>
+                <td></td>
+                <td></td>
+                <td></td>
+                <td></td>
+              </tr>
+            `;
+          });
+
+          const html = `
+            <div class="report-title">
+              දහම් පාසල් විභාග සඳහා ඇතුළත්වීමේ නම් ලයිස්තුව හා ප්‍රථිඵල ලේඛනය
+            </div>
+            <div class="report-info">
+              <div>දහම් පාසල: ${escapeHtml(res.school || '')}</div>
+              <div>ලියාපදිංචි අංකය: ${escapeHtml(res.registrationNumber || '')}</div>
+              <div>ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය: හල්දුම්මුල්ල</div>
+              <div>ශ්‍රේණිය: ${escapeHtml(res.grade || '')}</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>අනු අංකය</th>
+                  <th>අයදුම්කරුගේ සම්පූර්ණ නම</th>
+                  <th>ස්ත්‍රී පුරුෂ භාවය</th>
+                  <th>උපන් දිනය</th>
+                  <th>අත්සන</th>
+                  <th>විභාග අංකය</th>
+                  <th>විභාග දින අත්සන</th>
+                  <th>මුළු ලකුණු</th>
+                  <th>සමත් අසමත් බව</th>
+                  <th>සාමාර්ථය</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+
+          openCleanPrint('විභාග නම් ලැයිස්තුව', html);
+        })
+        .catch(function(err) {
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+
+    // =========================
+    // ADMIN EXAM RESULTS ENTRY
+    // =========================
+
+    function handleLoadExamResultsForAdmin() {
+      const pin = document.getElementById('examAdminPin').value;
+      const school = document.getElementById('adminResultSchool').value;
+      const grade = document.getElementById('adminResultGrade').value;
+      const msgEl = document.getElementById('adminExamResultsMessage');
+      const tableContainer = document.getElementById('adminExamResultsTable');
+      const saveBtn = document.getElementById('saveExamResultsButton');
+
+      tableContainer.innerHTML = '';
+      saveBtn.style.display = 'none';
+      currentExamStudentsForResults = [];
+
+      if (!pin) {
+        showMessage(msgEl, 'error', 'කරුණාකර පරිපාලක PIN අංකය ඇතුළත් කරන්න.');
+        return;
+      }
+
+      if (!school || !grade) {
+        showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල සහ ශ්‍රේණිය තෝරන්න.');
+        return;
+      }
+
+      showMessage(msgEl, 'loading', 'සිසුන්ගේ ලැයිස්තුව ලබාගනිමින් පවතී...');
+
+      callApi('getExamStudentsForResults', { school: school, grade: grade, pin: pin }, 'POST')
+        .then(function(res) {
+          if (!res || !res.success) {
+            showMessage(msgEl, 'error', (res && res.message) || 'සිසුන් හමු නොවීය.');
+            return;
+          }
+
+          msgEl.style.display = 'none';
+          currentExamStudentsForResults = res.students || [];
+
+          let html =
+            '<table class="result-entry-table">' +
+            '<thead><tr>' +
+            '<th>අනු</th>' +
+            '<th>අයදුම්කරුගේ නම</th>' +
+            '<th>විභාග අංකය</th>' +
+            '<th>උපන් දිනය</th>' +
+            '<th>ලකුණු (0-100)</th>' +
+            '</tr></thead><tbody>';
+
+          currentExamStudentsForResults.forEach(function(st, i) {
+            html +=
+              '<tr>' +
+              '<td>' + (i + 1) + '</td>' +
+              '<td>' + escapeHtml(st.studentName) + '</td>' +
+              '<td>' + escapeHtml(st.examNumber) + '</td>' +
+              '<td>' + escapeHtml(st.birthDate) + '</td>' +
+              '<td><input type="number" min="0" max="100" class="admin-marks-input" data-exam-number="' + escapeHtml(st.examNumber) + '" value="' + escapeHtml(st.marks || '') + '"></td>' +
+              '</tr>';
+          });
+
+          html += '</tbody></table>';
+          tableContainer.innerHTML = html;
+          saveBtn.style.display = 'inline-block';
+        })
+        .catch(function(err) {
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+    function handleSaveExamResults() {
+      const pin = document.getElementById('examAdminPin').value;
+      const school = document.getElementById('adminResultSchool').value;
+      const grade = document.getElementById('adminResultGrade').value;
+      const msgEl = document.getElementById('adminExamResultsMessage');
+      const saveBtn = document.getElementById('saveExamResultsButton');
+
+      const inputs = document.querySelectorAll('.admin-marks-input');
+      const resultsPayload = [];
+
+      inputs.forEach(function(inp) {
+        resultsPayload.push({
+          examNumber: inp.getAttribute('data-exam-number'),
+          marks: inp.value
+        });
+      });
+
+      if (resultsPayload.length === 0) {
+        showMessage(msgEl, 'error', 'සුරැකීමට ලකුණු නොමැත.');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      showMessage(msgEl, 'loading', 'ප්‍රතිඵල සුරකිමින් පවතී...');
+
+      callApi('saveExamResults', {
+        data: {
+          school: school,
+          grade: grade,
+          results: resultsPayload
+        },
+        pin: pin
+      }, 'POST')
+        .then(function(res) {
+          saveBtn.disabled = false;
+          if (res && res.success) {
+            showMessage(msgEl, 'success', res.message || 'ප්‍රතිඵල සාර්ථකව සුරැකුවා.');
+          } else {
+            showMessage(msgEl, 'error', (res && res.message) || 'සුරැකීමට නොහැකි විය.');
+          }
+        })
+        .catch(function(err) {
+          saveBtn.disabled = false;
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+
+    // =========================
+    // PUBLIC EXAM RESULTS PDF
+    // =========================
+
+    function handlePublicExamResultPdf() {
+      const school = document.getElementById('publicResultSchool').value;
+      const grade = document.getElementById('publicResultGrade').value;
+      const msgEl = document.getElementById('publicExamResultsMessage');
+
+      if (!school) {
+        showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල තෝරන්න.');
+        return;
+      }
+
+      if (!grade) {
+        showMessage(msgEl, 'error', 'කරුණාකර ශ්‍රේණිය තෝරන්න.');
+        return;
+      }
+
+      showMessage(msgEl, 'loading', 'ප්‍රතිඵල ලේඛනය සකස් කරමින් පවතී...');
+
+      callApi('getPublishedExamResults', { school: school, grade: grade }, 'GET')
+        .then(function(res) {
+          if (!res || !res.success) {
+            showMessage(msgEl, 'error', (res && res.message) || 'ප්‍රතිඵල හමු නොවීය.');
+            return;
+          }
+
+          msgEl.style.display = 'none';
+
+          let rowsHtml = '';
+          (res.students || []).forEach(function(st, i) {
+            rowsHtml += `
+              <tr>
+                <td class="center">${i + 1}</td>
+                <td>${escapeHtml(st.studentName)}</td>
+                <td class="center">${escapeHtml(st.birthDate)}</td>
+                <td class="center">${escapeHtml(st.examNumber)}</td>
+                <td class="center">${escapeHtml(st.marks)}</td>
+                <td class="center">${escapeHtml(st.result)}</td>
+                <td class="center">${escapeHtml(st.grade)}</td>
+              </tr>
+            `;
+          });
+
+          const html = `
+            <div class="report-title">දහම් පාසල් විභාග ප්‍රතිඵල ලේඛනය</div>
+            <div class="report-info">
+              <div>දහම් පාසල: ${escapeHtml(res.school || '')}</div>
+              <div>ලියාපදිංචි අංකය: ${escapeHtml(res.registrationNumber || '')}</div>
+              <div>ප්‍රාදේශීය ශාසනාරක්ෂක මණ්ඩලය: හල්දුම්මුල්ල</div>
+              <div>ශ්‍රේණිය: ${escapeHtml(res.grade || '')}</div>
+            </div>
+            <table>
+              <thead>
+                <tr>
+                  <th>අනු අංකය</th>
+                  <th>අයදුම්කරුගේ නම</th>
+                  <th>උපන් දිනය</th>
+                  <th>විභාග අංකය</th>
+                  <th>මුළු ලකුණු</th>
+                  <th>ප්‍රතිඵල</th>
+                  <th>සාමාර්ථය</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          `;
+
+          openCleanPrint('විභාග ප්‍රතිඵල ලේඛනය', html);
+        })
+        .catch(function(err) {
+          showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
+        });
+    }
+
+  </script>
+
+</body>
+</html>
