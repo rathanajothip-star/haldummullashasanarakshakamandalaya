@@ -2237,13 +2237,13 @@
 
 
     // =========================
-    // PUBLIC EXAM RESULTS PDF
+    // EXAM RESULTS PRINT REPORT (A4 PORTRAIT)
     // =========================
 
-    function handlePublicExamResultPdf() {
-      const school = document.getElementById('publicResultSchool').value;
-      const grade = document.getElementById('publicResultGrade').value;
-      const msgEl = document.getElementById('publicExamResultsMessage');
+    function handleExamResultsReport() {
+      const school = document.getElementById('resultsSchool').value;
+      const grade = document.getElementById('resultsGrade').value;
+      const msgEl = document.getElementById('resultsMessage');
 
       if (!school) {
         showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල තෝරන්න.');
@@ -2255,34 +2255,37 @@
         return;
       }
 
-      showMessage(msgEl, 'loading', 'ප්‍රතිඵල ලේඛනය සකස් කරමින් පවතී...');
+      showMessage(msgEl, 'loading', 'ප්‍රතිඵල ලේඛනය සකසමින් පවතී...');
 
-      callApi('getPublishedExamResults', { school: school, grade: grade }, 'GET')
+      callApi('getExamRegistrations', { school: school, grade: grade }, 'GET')
         .then(function(res) {
           if (!res || !res.success) {
-            showMessage(msgEl, 'error', (res && res.message) || 'ප්‍රතිඵල හමු නොවීය.');
+            showMessage(msgEl, 'error', (res && res.message) || 'ප්‍රතිඵල ලේඛනය හමු නොවීය.');
             return;
           }
 
           msgEl.style.display = 'none';
 
           let rowsHtml = '';
-          (res.students || []).forEach(function(st, i) {
+          (res.students || []).forEach(function(st, idx) {
             rowsHtml += `
               <tr>
-                <td class="center">${i + 1}</td>
+                <td class="center">${idx + 1}</td>
                 <td>${escapeHtml(st.studentName)}</td>
+                <td class="center">${escapeHtml(st.gender)}</td>
                 <td class="center">${escapeHtml(st.birthDate)}</td>
                 <td class="center">${escapeHtml(st.examNumber)}</td>
-                <td class="center">${escapeHtml(st.marks)}</td>
-                <td class="center">${escapeHtml(st.result)}</td>
-                <td class="center">${escapeHtml(st.grade)}</td>
+                <td class="center">${escapeHtml(st.totalMarks)}</td>
+                <td class="center">${escapeHtml(st.passFail)}</td>
+                <td class="center">${escapeHtml(st.gradeResult)}</td>
               </tr>
             `;
           });
 
           const html = `
-            <div class="report-title">දහම් පාසල් විභාග ප්‍රතිඵල ලේඛනය</div>
+            <div class="report-title">
+              Public Exam Result PDF
+            </div>
             <div class="report-info">
               <div>දහම් පාසල: ${escapeHtml(res.school || '')}</div>
               <div>ලියාපදිංචි අංකය: ${escapeHtml(res.registrationNumber || '')}</div>
@@ -2292,20 +2295,99 @@
             <table>
               <thead>
                 <tr>
-                  <th>අනු අංකය</th>
-                  <th>අයදුම්කරුගේ නම</th>
-                  <th>උපන් දිනය</th>
-                  <th>විභාග අංකය</th>
-                  <th>මුළු ලකුණු</th>
-                  <th>ප්‍රතිඵල</th>
-                  <th>සාමාර්ථය</th>
+                  <th style="width: 7%;">අනු අංකය</th>
+                  <th style="width: 24%;">අයදුම්කරුගේ නම</th>
+                  <th style="width: 11%;">ස්ත්‍රී පුරුෂ භාවය</th>
+                  <th style="width: 12%;">උපන් දිනය</th>
+                  <th style="width: 12%;">විභාග අංකය</th>
+                  <th style="width: 10%;">මුළු ලකුණු</th>
+                  <th style="width: 12%;">සමත්/අසමත් බව</th>
+                  <th style="width: 10%;">සාමාර්ථය</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           `;
 
-          openCleanPrint('විභාග ප්‍රතිඵල ලේඛනය', html);
+          const printWin = window.open('', '_blank', 'width=900,height=750');
+
+          if (!printWin) {
+            alert('කරුණාකර Browser එකේ Pop-ups Allow කර නැවත උත්සාහ කරන්න.');
+            return;
+          }
+
+          printWin.document.open();
+          printWin.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <meta charset="UTF-8">
+              <title>Public Exam Result PDF</title>
+              <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+              <style>
+                @page {
+                  size: A4 portrait;
+                  margin: 10mm;
+                }
+                * {
+                  box-sizing: border-box;
+                }
+                body {
+                  margin: 0;
+                  padding: 8mm;
+                  font-family: 'Noto Sans Sinhala', sans-serif;
+                  background: #fff;
+                  color: #000;
+                  font-size: 12px;
+                }
+                .report-title {
+                  text-align: center;
+                  font-size: 18px;
+                  font-weight: 700;
+                  margin-bottom: 12px;
+                }
+                .report-info {
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 6px 20px;
+                  margin-bottom: 12px;
+                  font-size: 12px;
+                  font-weight: 600;
+                }
+                table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  font-size: 12px;
+                }
+                th, td {
+                  border: 1px solid #000;
+                  padding: 6px 5px;
+                  vertical-align: middle;
+                  word-wrap: break-word;
+                  font-size: 12px;
+                }
+                th {
+                  text-align: center;
+                  font-weight: 700;
+                }
+                .center {
+                  text-align: center;
+                }
+              </style>
+            </head>
+            <body>
+              ${html}
+              <script>
+                window.onload = function() {
+                  setTimeout(function() {
+                    window.print();
+                  }, 300);
+                };
+              <\/script>
+            </body>
+            </html>
+          `);
+          printWin.document.close();
         })
         .catch(function(err) {
           showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
