@@ -1964,7 +1964,7 @@
     }
 
     // =========================
-    // EXAM PRINT REPORT
+    // EXAM PRINT REPORT (A4 PORTRAIT)
     // =========================
 
     function handleExamReport() {
@@ -2001,10 +2001,7 @@
                 <td>${escapeHtml(st.studentName)}</td>
                 <td class="center">${escapeHtml(st.gender)}</td>
                 <td class="center">${escapeHtml(st.birthDate)}</td>
-                <td></td>
                 <td class="center">${escapeHtml(st.examNumber)}</td>
-                <td></td>
-                <td></td>
                 <td></td>
                 <td></td>
               </tr>
@@ -2024,23 +2021,98 @@
             <table>
               <thead>
                 <tr>
-                  <th>අනු අංකය</th>
-                  <th>අයදුම්කරුගේ සම්පූර්ණ නම</th>
-                  <th>ස්ත්‍රී පුරුෂ භාවය</th>
-                  <th>උපන් දිනය</th>
-                  <th>අත්සන</th>
-                  <th>විභාග අංකය</th>
-                  <th>විභාග දින අත්සන</th>
-                  <th>මුළු ලකුණු</th>
-                  <th>සමත් අසමත් බව</th>
-                  <th>සාමාර්ථය</th>
+                  <th style="width: 8%;">අනු අංකය</th>
+                  <th style="width: 28%;">අයදුම්කරුගේ නම</th>
+                  <th style="width: 13%;">ස්ත්‍රී පුරුෂ භාවය</th>
+                  <th style="width: 14%;">උපන් දිනය</th>
+                  <th style="width: 13%;">විභාග අංකය</th>
+                  <th style="width: 12%;">මුළු ලකුණු</th>
+                  <th style="width: 12%;">සාමාර්ථය</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
             </table>
           `;
 
-          openCleanPrint('විභාග නම් ලැයිස්තුව', html);
+          const printWin = window.open('', '_blank', 'width=900,height=750');
+
+          if (!printWin) {
+            alert('කරුණාකර Browser එකේ Pop-ups Allow කර නැවත උත්සාහ කරන්න.');
+            return;
+          }
+
+          printWin.document.open();
+          printWin.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <meta charset="UTF-8">
+              <title>විභාග නම් ලැයිස්තුව</title>
+              <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+              <style>
+                @page {
+                  size: A4 portrait;
+                  margin: 10mm;
+                }
+                * {
+                  box-sizing: border-box;
+                }
+                body {
+                  margin: 0;
+                  padding: 8mm;
+                  font-family: 'Noto Sans Sinhala', sans-serif;
+                  background: #fff;
+                  color: #000;
+                  font-size: 12px;
+                }
+                .report-title {
+                  text-align: center;
+                  font-size: 18px;
+                  font-weight: 700;
+                  margin-bottom: 12px;
+                }
+                .report-info {
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 6px 20px;
+                  margin-bottom: 12px;
+                  font-size: 12px;
+                  font-weight: 600;
+                }
+                table {
+                  width: 100%;
+                  border-collapse: collapse;
+                  font-size: 12px;
+                }
+                th, td {
+                  border: 1px solid #000;
+                  padding: 6px 5px;
+                  vertical-align: middle;
+                  word-wrap: break-word;
+                  font-size: 12px;
+                }
+                th {
+                  text-align: center;
+                  font-weight: 700;
+                }
+                .center {
+                  text-align: center;
+                }
+              </style>
+            </head>
+            <body>
+              ${html}
+              <script>
+                window.onload = function() {
+                  setTimeout(function() {
+                    window.print();
+                  }, 300);
+                };
+              <\/script>
+            </body>
+            </html>
+          `);
+          printWin.document.close();
         })
         .catch(function(err) {
           showMessage(msgEl, 'error', err && err.message ? err.message : 'දෝෂයක් ඇති විය.');
