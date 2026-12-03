@@ -1541,7 +1541,7 @@
 
       const publicPdfBtn = document.getElementById('publicExamResultPdfButton');
       if (publicPdfBtn) {
-        publicPdfBtn.addEventListener('click', handlePublicExamResultPdf);
+        publicPdfBtn.addEventListener('click', handleExamResultsReport);
       }
 
     }
@@ -2236,14 +2236,14 @@
     }
 
 
-   // =========================
+    // =========================
     // EXAM RESULTS PRINT REPORT (A4 PORTRAIT)
     // =========================
 
     function handleExamResultsReport() {
-      const school = document.getElementById('resultsSchool').value;
-      const grade = document.getElementById('resultsGrade').value;
-      const msgEl = document.getElementById('resultsMessage');
+      const school = document.getElementById('publicResultSchool').value;
+      const grade = document.getElementById('publicResultGrade').value;
+      const msgEl = document.getElementById('publicExamResultsMessage');
 
       if (!school) {
         showMessage(msgEl, 'error', 'කරුණාකර දහම් පාසල තෝරන්න.');
